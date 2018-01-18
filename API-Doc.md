@@ -19,6 +19,83 @@ Welcome to the javascript API 3dRudder!
 * **getErrorString**(error[integer]): _get the error code in string format_ (see above ERROR)
 * **stop**: _stop the connection with the server_
 
+## Events
+* **init**
+```javascript
+SDK.on('init', function(e) {
+});
+```
+```json
+e:{"uid":111,"version":"101","numberConnected":1}
+```
+* **connectedDevice**
+```javascript
+SDK.on('connectedDevice', function(device) {
+});
+```
+```json
+device:{"port":0,"connected":"true","firmware":1382}
+```
+* **Main loop** each 20ms (broadcast):
+```javascript
+SDK.on('frame', function(frame) {
+});
+```
+```json
+frame :{
+    "controllers":[  
+      {  
+         "axis":{"pitch":0.0,"roll":0.0,"updown":0.0,"yaw":0.0},
+         "connected":true,
+         "mode":5,
+         "sensors":[0,0,6,11,1],
+         "status":3
+      },
+      {"connected":false},
+      {"connected":false},
+      {"connected":false}
+    ]   
+}
+```
+* **frozen**
+```javascript
+SDK.on('frozen', function(device) {
+});
+```
+```json
+device:{"port":0,"freeze":"true"}
+```
+* **hidden**
+```javascript
+SDK.on('hidden', function(device) {
+});
+```
+```json
+device:{"port":0,"hide":"false"}
+```
+* **playedSound**
+```javascript
+SDK.on('playedSound', function(device) {
+console.log(`device port ${device.port} error ${this.getErrorString(device.code)}`);
+});
+```
+```json
+device:{"port":0,"code":"0"}
+```
+* **playedSoundTones**
+```javascript
+SDK.on('playedSoundTones', function(device) {
+console.log(`device port ${device.port} error ${this.getErrorString(device.code)}`);
+});
+```
+```json
+device:{"port":0,"code":"0"}
+```
+* **end** (close)
+```javascript
+SDK.on('end', function() {
+});
+```
 The functions below are also present in the controller object
 
 * **freeze(port, freeze, callback)**:
