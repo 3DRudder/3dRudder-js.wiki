@@ -76,7 +76,7 @@ device:{"port":0,"hide":"false"}
 * **playedSound**
 ```javascript
 SDK.on('playedSound', function(device) {
-console.log(`device port ${device.port} error ${this.getErrorString(device.code)}`);
+ console.log(`device port ${device.port} error ${this.getErrorString(device.code)}`);
 });
 ```
 ```json
@@ -85,7 +85,7 @@ device:{"port":0,"code":"0"}
 * **playedSoundTones**
 ```javascript
 SDK.on('playedSoundTones', function(device) {
-console.log(`device port ${device.port} error ${this.getErrorString(device.code)}`);
+ console.log(`device port ${device.port} error ${this.getErrorString(device.code)}`);
 });
 ```
 ```json
@@ -149,3 +149,33 @@ The functions below are also present in the controller object
   * tones[string]: _the format of tones is "Note OctaveNumber (Duration of Tone, Pause after Tone)"_
     * sample: ```a4(500, 0)a4(500, 0)a4(500, 0)f4(350, 0)c5(150, 0)a4(500, 0)```
   * callback[function]: _called when the server executes the 'playSoundTones' function_
+
+## Events
+* **status**
+```javascript
+var controller = SDK.controllers[0];
+controller.on('status', function(status) {
+ console.log(` device ${this.port} status: ${SDK.getStatusString(status)}`);
+});
+```
+* **frozen**
+```javascript
+controller.on('frozen', function(code, freeze) {
+});
+```
+* **hidden**
+```javascript
+controller.on('hidden', function(code, hide) {
+});
+```
+* **playedSound**
+```javascript
+controller.on('playedSound', function(code) {
+ console.log(` error ${this.getErrorString(code)}`);
+});
+```
+* **playedSoundTones**
+```javascript
+controller.on('playedSoundTones', function(code) {
+});
+```
