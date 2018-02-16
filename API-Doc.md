@@ -5,6 +5,8 @@ Welcome to the javascript API 3dRudder!
 ## Properties
 * **host**[string]: _url of server_ (localhost)
 * **port**[integer]: _port of server_ (15698)
+* **schemeWs**[string]: _scheme of websocket_ (ws/wss)
+* **autoReconnect**[bool]: _auto reconnection_ (false)
 * **autoReconnectInterval**[integer]: _time to try to reconnect in ms_ (5s)
 * **ERROR**[array]: ```["Success", "Not connected", "Fail", "Incorrect command", "Timeout", "Wrong signature", "Not ready"]```
 * **STATUS**[array]: ```["No status", "No foot stay still", "Initialisation", "Put your feet", "Put second foot", "Stay still", "In use", "Extended mode"]```
