@@ -123,6 +123,8 @@ The functions below are also present in the controller object
 
 ## Properties
 * **SDK**[Object]: _reference of SDK_
+* **MODE**[Object]: readonly ```{angle: 0, normalized: 2, curve: 3, normalizedNonSymmectricalPitch: 4, curveNonSymmectricalPitch: 5}```
+* **CURVE**[Object]: readonly ```{yaw: 0, pitch: 1, roll: 2, updown: 3}```
 * **port**[integer]: _number of port_
 * **firmware**[integer]: _version of firmware_
 * **status**[integer]: _status of controller_ (string value)
@@ -130,13 +132,27 @@ The functions below are also present in the controller object
 * **freeze**[boolean]: _is frozen_
 * **hide**[boolean]: _is hidden_
 * **sensors**[integer[6]]: _values of 6 sensors_ (in grams)
+* **modeAxis**[MODE]: _defines the current mode to get axis value (normalizedNonSymmectricalPitch:4 by default)_
 * **axis**(each value is between -1 and 1):
   * **pitch**: _forward/backward_
   * **roll**: _right/left_
   * **yaw**: _rotation right/left_
   * **updown**: _up/down_
+* **curves**[Object]: _the curve object (deadzone, xSat, ySat, exp) for each axis_
+  * the curves is only used when the modeAxis = ```MODE.curve``` or ```MODE.curveNonSymmectricalPitch```
+  * **pitch**: ```{deadzone: 0.0, xSat: 1.0, yMax: 1.0, exp: 1.0}```
+  * **roll**: ```{deadzone: 0.0, xSat: 1.0, yMax: 1.0, exp: 1.0}```
+  * **yaw**: ```{deadzone: 0.0, xSat: 1.0, yMax: 1.0, exp: 1.0}```
+  * **updown**: ```{deadzone: 0.0, xSat: 1.0, yMax: 1.0, exp: 1.0}```
 
 ## Functions
+* **setModeAxis(modeAxis)**:
+  * modeAxis[MODE]: _value of modeAxis_
+* **setCurves(curves)**:
+  * curves[Object]: _value of curves_
+* **setCurve(axis, curve)**:
+  * axis[CURVE]: _type of axis (yaw, pitch, roll, updown)_
+  * curve[Object]: _value of curve {deadzone, xSat, ySat, exp}_
 * **setFreeze(freeze, callback)**:
   * freeze[boolean]: _value of freeze (true freeze, false unfreeze)_
   * callback[function]: _called when the server executes the 'freeze' function_
