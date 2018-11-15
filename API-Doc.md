@@ -8,8 +8,9 @@ Welcome to the javascript API 3dRudder!
 * **schemeWs**[string]: _scheme of websocket_ (ws/wss)
 * **autoReconnect**[bool]: _auto reconnection_ (false)
 * **autoReconnectInterval**[integer]: _time to try to reconnect in ms_ (5s)
-* **ERROR**[array]: ```["Success", "Not connected", "Fail", "Incorrect command", "Timeout", "Wrong signature", "Not ready"]```
-* **STATUS**[array]: ```["No status", "No foot stay still", "Initialisation", "Put your feet", "Put second foot", "Stay still", "In use", "Extended mode"]```
+* **ERROR**[array]: ```["Success", "Not connected", "Fail", "Incorrect command", "Timeout", "DeviceNotSupported", "DeviceInitError", "ValidationError", "ValidationTimeOut", "Not ready", "FirmwareNeedToBeUpdated", "NotInitialized", "NotSupported", "DashboardInstallError", "DashboardUpdateError"]```
+* **STATUS**[array]: ```["No status", "No foot stay still", "Initialisation", "Put your feet", "Put second foot", "Stay still", "In use", "Frozen"/*253*/, "IsNotConnected"/*254*/]```
+* **AXES**: ```{LeftRight: 0, ForwardBackward: 1, UpDown: 2, Rotation: 3}```
 * **controllers**[[controller](#controller)]: _4 controllers max_
 * **uid**[integer]: _user identifier_ (it's the socketId)
 * **version**[integer]: _version of SDK_
