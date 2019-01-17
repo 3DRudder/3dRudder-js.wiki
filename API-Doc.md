@@ -149,8 +149,6 @@ The functions below are also present in the controller object
     * **rotation**: ```{deadzone: 0.0, xSat: 1.0, exp: 1.0}```
 
 ## Functions
-* **setModeAxis(modeAxis)**:
-  * modeAxis[MODE]: _value of modeAxis_
 * **setCurves(curves)**:
   * curves[Object]: _value of curves_
 * **setCurve(axis, curve)**:
