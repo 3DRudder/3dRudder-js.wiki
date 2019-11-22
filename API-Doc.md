@@ -8,6 +8,7 @@ Welcome to the javascript API 3dRudder!
 * **schemeWs**[string]: _scheme of websocket_ (ws/wss)
 * **autoReconnect**[bool]: _auto reconnection_ (false)
 * **autoReconnectInterval**[integer]: _time to try to reconnect in ms_ (5s)
+* **discovery**[bool]: *use the discovery to connect on server* (false)
 * **ERROR**[array]: ```["Success", "Not connected", "Fail", "Incorrect command", "Timeout", "DeviceNotSupported", "DeviceInitError", "ValidationError", "ValidationTimeOut", "Not ready", "FirmwareNeedToBeUpdated", "NotInitialized", "NotSupported", "DashboardInstallError", "DashboardUpdateError"]```
 * **STATUS**[array]: ```["No status", "No foot stay still", "Initialisation", "Put your feet", "Put second foot", "Stay still", "In use", "Frozen"/*253*/, "IsNotConnected"/*254*/]```
 * **AXES**: ```{LeftRight: 0, ForwardBackward: 1, UpDown: 2, Rotation: 3}```
@@ -20,6 +21,8 @@ Welcome to the javascript API 3dRudder!
 * **init**: _initialize the SDK, this is the first function to call_
 * **getStatusString**(status[integer]): _get the status in string format_ (see above STATUS)
 * **getErrorString**(error[integer]): _get the error code in string format_ (see above ERROR)
+* **startDiscovery()**: Start discovery for 3dRudder network
+* **stopDiscovery()**: Stop discovery for 3dRudder network
 * **stop**: _stop the connection with the server_
 
 ## Events
@@ -93,6 +96,14 @@ SDK.on('playedSoundTones', function(device) {
 ```
 ```json
 device:{"port":0,"code":"0"}
+```
+* **discovery** (urls)
+  
+```javascript
+SDK.on('discovery', function(urls) {
+  for (i in urls)
+    console.log(`ip ${urls[i].ip} name ${decodeURIComponent(escape(urls[i].name))}`)
+});
 ```
 * **end** (close)
 ```javascript
